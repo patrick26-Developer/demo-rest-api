@@ -1,0 +1,49 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Secrets et données locales (NE JAMAIS COMMITTER) ###
+# Fichier de variables d'environnement contenant les mots de passe et la clé JWT
+.env
+.env.*
+!.env.example
+
+### Fichiers déposés par les utilisateurs (uploads d'images) ###
+uploads/
+uploads-test/
+src/test/resources/uploads/
+
+### Journaux et fichiers temporaires ###
+*.log
+logs/
+*.tmp
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Projet : demo-rest-api (API REST de référence)
+    Rôle du fichier : décrit le projet Maven, ses dépendances et ses plugins de construction.
+    Toutes les dépendances sont gérées en version par le parent Spring Boot (sauf jjwt et springdoc
+    qui ne figurent pas dans le BOM Spring Boot et dont la version est donc fixée dans <properties>).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Parent Spring Boot : fournit le BOM (versions cohérentes), les plugins et la configuration par défaut -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<!-- Coordonnées du projet -->
+	<groupId>com.degrace</groupId>
+	<artifactId>demo-rest-api</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>demo-rest-api</name>
+	<description>API REST de référence : CRUD, recherche, filtres, tri, pagination, upload/download d'images, sécurité JWT et RBAC</description>
+
+	<properties>
+		<!-- Version de Java ciblée (le parent Spring Boot configure automatiquement le compilateur) -->
+		<java.version>25</java.version>
+		<!-- Bibliothèque JWT (non gérée par le BOM Spring Boot : version explicite obligatoire) -->
+		<jjwt.version>0.13.0</jjwt.version>
+		<!-- Documentation OpenAPI / Swagger UI (version alignée sur Spring Boot 4.2) -->
+		<springdoc.version>3.2.1</springdoc.version>
+	</properties>
+
+	<dependencies>
+		<!-- ===================== WEB / API REST ===================== -->
+		<!-- Spring MVC + serveur Tomcat embarqué + Jackson (sérialisation JSON) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<!-- Jakarta Bean Validation : @NotBlank, @Email, @Positive... sur les DTO de requête -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- ===================== PERSISTANCE ===================== -->
+		<!-- Spring Data JPA + Hibernate 7 : repositories, Specifications, pagination, tri -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<!-- Pilote JDBC PostgreSQL (nécessaire uniquement à l'exécution) -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- Flyway : migrations SQL versionnées (source de vérité du schéma) + module PostgreSQL -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
+
+		<!-- ===================== SÉCURITÉ ===================== -->
+		<!-- Spring Security : filtres, authentification, autorisations, hachage BCrypt -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<!-- JJWT : création et vérification des jetons JWT (HS512) -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>${jjwt.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- ===================== OBSERVABILITÉ / DOCUMENTATION ===================== -->
+		<!-- Actuator : endpoints de santé et d'information pour l'exploitation -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<!-- Springdoc : génère le contrat OpenAPI 3 et la console Swagger UI (désactivable en production) -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
+		</dependency>
+
+		<!-- ===================== OUTILLAGE ===================== -->
+		<!-- Lombok : génère getters/setters/constructeurs à la compilation (pas de code magique à l'exécution) -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- ===================== TESTS ===================== -->
+		<!-- Starters de test modulaires introduits par Spring Boot 4 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Produit le JAR exécutable (fat JAR) avec java -jar -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- Déclare Lombok comme processeur d'annotations pour la compilation principale ET les tests -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
