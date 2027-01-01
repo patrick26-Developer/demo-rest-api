@@ -7,6 +7,8 @@
 
 Dernière mise à jour : 20 décembre 2026.
 
+> **Site public du dossier de préparation aux entretiens :** [patrick26-developer.github.io/demo-rest-api](https://patrick26-developer.github.io/demo-rest-api/) — 19 modules (Spring Boot, architecture, audit SI), guide de création de projet, catalogue des dépendances, 135 QCM corrigés et cas pratiques.
+
 ---
 
 ## 1. Ce que fait l'API (vue d'ensemble)
@@ -215,6 +217,16 @@ d'environnement (`DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED
 | [`docs/roadmap.md`](docs/roadmap.md) | Pistes d'évolution (pagination par curseur, cache, audit, déploiement…) |
 | [`docs/changelog.md`](docs/changelog.md) | Journal des versions et des changements notables |
 
+### 6.4 Préparation aux entretiens
+
+| Document | Contenu |
+|---|---|
+| [`entretiens/index.md`](entretiens/index.md) | Accueil du dossier d'entretiens : parcours par niveau, 19 modules, clonage et lancement du projet |
+| [`entretiens/00-guide-du-dossier.md`](entretiens/00-guide-du-dossier.md) | Guide d'utilisation du dossier : sommaire, parcours par niveau, plan 7 jours, conseils |
+| `entretiens/01` à `entretiens/19` | Modules : fondamentaux Spring Boot, API REST, JPA, sécurité/JWT, microservices, architecture, audit SI, création de projet et dépendances, QCM, cas pratiques |
+
+Le dossier est publié comme site statique avec **MkDocs Material** (`mkdocs.yml`, `requirements-docs.txt`, workflow `.github/workflows/pages.yml`) sur [patrick26-developer.github.io/demo-rest-api](https://patrick26-developer.github.io/demo-rest-api/).
+
 ---
 
 ## 7. Arborescence du projet
@@ -226,6 +238,8 @@ demo-rest-api/
 ├── mvnw / mvnw.cmd / .mvn/     # Maven Wrapper
 ├── pom.xml
 ├── README.md
+├── mkdocs.yml                  # configuration du site de documentation (GitHub Pages)
+├── entretiens/                 # dossier de préparation aux entretiens (site public)
 ├── docs/                       # documentation (ce dossier)
 │   └── modelisation/           # diagrammes UML (Mermaid + draw.io)
 ├── uploads/                    # images déposées en dev (ignoré par Git)

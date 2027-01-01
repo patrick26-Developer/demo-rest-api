@@ -124,7 +124,8 @@ Pour chaque dépendance, le fichier donne **rôle, mission, objectif/but, quand 
 
 ```text
 entretiens/
-├── README.md
+├── index.md                      # Accueil du site de documentation
+├── 00-guide-du-dossier.md        # Ce guide
 ├── 01-spring-boot-fondamentaux.md
 ├── 02-spring-web-rest-api.md
 ├── 03-spring-data-jpa-hibernate.md
@@ -148,22 +149,39 @@ entretiens/
 
 ---
 
-## Publier ce dossier sur GitHub — pas à pas
+## Publier ce dossier et son site sur GitHub — pas à pas
 
-1. **Vérifier l'état du dépôt** : `git status` (seul `entretiens/` doit apparaître comme nouveau ; aucun `.env` ni secret).
-2. **Ajouter le dossier** : `git add entretiens`
+Le site est construit avec **MkDocs Material** (`mkdocs.yml`, `requirements-docs.txt`) et déployé automatiquement sur **GitHub Pages** par le workflow `.github/workflows/pages.yml` à chaque push sur `main`.
+
+1. **Vérifier l'état du dépôt** : `git status` (aucun `.env` ni secret dans les fichiers suivis).
+2. **Ajouter les fichiers** : `git add entretiens mkdocs.yml requirements-docs.txt .github/workflows/pages.yml .gitignore README.md`
 3. **Relire ce qui sera commité** : `git diff --cached --stat`
-4. **Commiter** : `git commit -m "docs: ajout du dossier de préparation aux entretiens"`
-5. **Pousser sur `main`** : `git push origin main`
-6. **Vérifier sur GitHub** :
+4. **Commiter** : `git commit -m "docs: site public MkDocs Material du dossier d'entretiens"`
+5. **Rendre le dépôt public** (nécessaire pour GitHub Pages gratuit et pour que tout le monde puisse cloner le projet) :
    ```powershell
-   gh repo view patrick26-Developer/demo-rest-api --web
+   gh repo edit patrick26-Developer/demo-rest-api --visibility public --accept-visibility-change-consequences
    ```
-   ou
+6. **Activer GitHub Pages en mode GitHub Actions** (une seule fois) :
    ```powershell
-   gh api repos/patrick26-Developer/demo-rest-api/contents/entretiens --jq ".[].name"
+   gh api -X POST repos/patrick26-Developer/demo-rest-api/pages -f build_type=workflow
    ```
+   (Équivalent dans l'interface : *Settings → Pages → Build and deployment → Source : GitHub Actions*.)
+7. **Pousser sur `main`** : `git push origin main` — le workflow construit le site (`mkdocs build --strict`) et le déploie.
+8. **Suivre le déploiement et vérifier** :
+   ```powershell
+   gh run list --workflow pages.yml
+   gh run watch
+   ```
+   Site public : **https://patrick26-developer.github.io/demo-rest-api/**
 
-> **Règles d'hygiène :** ne jamais pousser `.env`, secrets, clés privées ou données personnelles ; relire `git diff --cached` avant chaque commit ; commiter des messages explicites (Conventional Commits : `docs:`, `feat:`, `fix:`, `chore:`…).
+Pour prévisualiser localement :
+
+```powershell
+python -m venv .venv-docs
+.\.venv-docs\Scripts\python.exe -m pip install -r requirements-docs.txt
+.\.venv-docs\Scripts\python.exe -m mkdocs serve
+```
+
+> **Règles d'hygiène :** ne jamais pousser `.env`, secrets, clés privées ou données personnelles ; relire `git diff --cached` avant chaque commit ; commiter des messages explicites (Conventional Commits : `docs:`, `feat:`, `fix:`, `chore:`…). Le dossier `site/` généré par MkDocs est ignoré par Git (`.gitignore`).
 
 Bon courage — et bonne préparation !

@@ -788,4 +788,4 @@ com.degrace.demorestapi
 - [ ] Je rends le projet observable (Actuator minimal, logs corrélés, métriques/traces) et livrable (Docker non-root, CI, scans).
 - [ ] Je documente les dépendances, les décisions (ADR) et la dette technique.
 
-> Pour la partie publication du dossier sur GitHub, voir la section « Publier ce dossier sur GitHub » du [`README.md`](README.md).
+> Pour la partie publication du dossier sur GitHub, voir la section « Publier ce dossier sur GitHub » du [`00-guide-du-dossier.md`](00-guide-du-dossier.md).

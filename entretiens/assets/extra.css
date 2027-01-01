@@ -1,0 +1,253 @@
+/* =====================================================================
+   Dossier d'entretiens — thème de lecture sobre (clair / sombre)
+   Complète Material for MkDocs sans masquer ses variables CSS.
+   ===================================================================== */
+
+:root {
+  --md-text-font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --md-code-font: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+/* --- Palette claire : bleu nuit, accents mesurés --------------------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1e3a5f;
+  --md-primary-fg-color--light: #2b4f7e;
+  --md-primary-fg-color--dark: #13263f;
+  --md-accent-fg-color: #1d4ed8;
+  --md-typeset-a-color: #1d4ed8;
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: rgba(15, 23, 42, 0.92);
+  --md-default-fg-color--light: rgba(15, 23, 42, 0.7);
+  --md-default-fg-color--lighter: rgba(15, 23, 42, 0.55);
+  --md-default-fg-color--lightest: rgba(15, 23, 42, 0.09);
+  --md-code-bg-color: #f4f6f9;
+}
+
+/* --- Palette sombre --------------------------------------------------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0f1b2d;
+  --md-primary-fg-color--light: #1b2c47;
+  --md-primary-fg-color--dark: #0a1320;
+  --md-accent-fg-color: #8fb3ff;
+  --md-typeset-a-color: #8fb3ff;
+  --md-default-bg-color: #0c1420;
+  --md-default-fg-color: rgba(226, 232, 240, 0.92);
+  --md-default-fg-color--light: rgba(226, 232, 240, 0.72);
+  --md-default-fg-color--lighter: rgba(226, 232, 240, 0.55);
+  --md-default-fg-color--lightest: rgba(226, 232, 240, 0.11);
+  --md-code-bg-color: #111c2d;
+}
+
+/* --- Typographie des pages de contenu -------------------------------- */
+.md-typeset h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  letter-spacing: -0.01em;
+}
+
+.md-typeset table:not([class]) td {
+  vertical-align: top;
+}
+
+.md-typeset .md-button {
+  border-radius: 5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Boutons lisibles sur fond sombre (le primaire sert aussi d'en-tête) */
+[data-md-color-scheme="slate"] .md-typeset .md-button {
+  color: #a9c4f5;
+  border-color: #35507a;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  color: #0c1420;
+  background-color: #8fb3ff;
+  border-color: #8fb3ff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover,
+[data-md-color-scheme="slate"] .md-typeset .md-button:focus {
+  color: #0c1420;
+  background-color: #b7cffc;
+  border-color: #b7cffc;
+}
+
+/* --- Page d'accueil : hero -------------------------------------------- */
+.md-typeset .hero {
+  margin: 0 0 1.2rem;
+  padding: 2rem 2.1rem 1.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 3px solid var(--md-primary-fg-color--light);
+  border-radius: 6px;
+  background-color: var(--md-code-bg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .hero {
+  border-top-color: #8fb3ff;
+  background-color: #101b2c;
+}
+
+.md-typeset .hero__eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--md-primary-fg-color--light);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .hero__eyebrow {
+  color: #9db8e8;
+}
+
+.md-typeset .hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .hero__lead {
+  max-width: 62ch;
+  margin: 0 0 1.35rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.md-typeset .hero__actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.md-typeset .hero__actions .md-button {
+  margin: 0;
+}
+
+/* --- Page d'accueil : chiffres clés ----------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 2.2rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.95rem 1.1rem;
+  border-right: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+.stat__value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+
+.stat__label {
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: var(--md-default-fg-color--light);
+}
+
+/* --- Page d'accueil : cartes « par où commencer » --------------------- */
+.start-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0.9rem 0 2rem;
+}
+
+.start-card {
+  padding: 1rem 1.1rem 0.95rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  transition: border-color 0.15s ease;
+}
+
+.start-card:hover {
+  border-color: var(--md-primary-fg-color--light);
+}
+
+[data-md-color-scheme="slate"] .start-card:hover {
+  border-color: #8fb3ff;
+}
+
+.md-typeset .start-card__step {
+  margin: 0 0 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .start-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .start-card p {
+  margin: 0 0 0.6rem;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .start-card p:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .start-card a {
+  font-weight: 600;
+}
+
+/* --- Responsive ------------------------------------------------------- */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .hero {
+    padding: 1.5rem 1.3rem 1.4rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  }
+
+  .start-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,120 @@
+# =====================================================================
+# Site public du dossier de préparation aux entretiens
+# Build : mkdocs build --strict (voir requirements-docs.txt)
+# Déploiement : .github/workflows/pages.yml -> GitHub Pages
+# =====================================================================
+site_name: Entretiens Spring Boot
+site_description: >-
+  Dossier complet de préparation aux entretiens Spring Boot, architecture
+  logicielle, sécurité et audit des systèmes d'information : fondamentaux,
+  bonnes pratiques, création de projet, dépendances, scénarios, QCM et cas
+  pratiques.
+site_author: Patrick De Grace
+site_url: https://patrick26-developer.github.io/demo-rest-api/
+repo_url: https://github.com/patrick26-Developer/demo-rest-api
+repo_name: patrick26-Developer/demo-rest-api
+edit_uri: edit/main/entretiens/
+copyright: Dossier de préparation aux entretiens — Spring Boot, architecture &amp; audit SI
+
+docs_dir: entretiens
+site_dir: site
+
+# URL propres : /module/ au lieu de /module.html
+use_directory_urls: true
+
+theme:
+  name: material
+  language: fr
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Accueil: index.md
+  - Commencer ici:
+      - Guide du dossier: 00-guide-du-dossier.md
+      - Révision express (7 jours): 13-revision-express.md
+      - QCM d'entraînement (60 questions): 14-annales-qcm-et-corriges.md
+  - Fondamentaux:
+      - 01 — Spring Boot: 01-spring-boot-fondamentaux.md
+      - 02 — Spring Web & API REST: 02-spring-web-rest-api.md
+      - 03 — Spring Data JPA & Hibernate: 03-spring-data-jpa-hibernate.md
+      - 04 — Spring Security & JWT: 04-spring-security-jwt.md
+      - 08 — Java, concurrence & design: 08-java-concurrence-architecture.md
+  - Écosystème & architecture:
+      - 05 — Écosystème Spring: 05-spring-ecosystem.md
+      - 06 — Microservices & architecture distribuée: 06-microservices-architecture.md
+      - 07 — Spring Cloud, résilience & messaging: 07-spring-cloud-resilience-messaging.md
+  - Projet & entraînement:
+      - 19 — Créer un projet Spring Boot & dépendances: 19-creation-projet-springboot-dependances.md
+      - 09 — Tests, DevOps & observabilité: 09-tests-devops-observabilite.md
+      - 10 — Défendre demo-rest-api: 10-projet-demo-rest-api.md
+      - 11 — Scénarios pratiques & system design: 11-scenarios-pratiques-system-design.md
+      - 12 — Comparaisons & pièges: 12-questions-pieges-comparaisons.md
+      - 15 — Entretien RH & comportemental: 15-entretien-rh-et-comportemental.md
+  - Architecte & audit:
+      - 16 — Architecte logiciel senior: 16-architecte-logiciel-senior.md
+      - 17 — Audit senior des systèmes d'information: 17-audit-senior-systemes-information.md
+      - 18 — Cas pratiques architecte & auditeur: 18-cas-pratiques-architecte-auditeur.md
+
+plugins:
+  - search:
+      lang:
+        - fr
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra_css:
+  - assets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/patrick26-Developer/demo-rest-api
+      name: Dépôt GitHub

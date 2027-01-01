@@ -47,3 +47,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Site de documentation (build MkDocs) ###
+site/
+.cache/
+.venv-docs/

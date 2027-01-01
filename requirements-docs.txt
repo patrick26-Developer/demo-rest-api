@@ -1,0 +1,3 @@
+# Dépendances du site de documentation (build local et GitHub Actions)
+mkdocs==1.6.1
+mkdocs-material==9.8.3
